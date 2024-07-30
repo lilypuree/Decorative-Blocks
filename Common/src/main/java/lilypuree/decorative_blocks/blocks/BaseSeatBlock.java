@@ -7,6 +7,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -22,15 +23,15 @@ public abstract class BaseSeatBlock extends Block implements IWoodenBlock {
     protected static final VoxelShape SEAT_POST_NS = Shapes.or(SEAT_NS, TOP_POST);
     protected static final VoxelShape SEAT_POST_EW = Shapes.or(SEAT_EW, TOP_POST);
 
-    protected IWoodType woodType;
+    protected WoodType woodType;
 
-    public BaseSeatBlock(BlockBehaviour.Properties properties, IWoodType woodType) {
+    public BaseSeatBlock(BlockBehaviour.Properties properties, WoodType woodType) {
         super(properties);
         this.woodType = woodType;
     }
 
     @Override
-    public IWoodType getWoodType() {
+    public WoodType getWoodType() {
         return woodType;
     }
 

@@ -11,21 +11,22 @@ import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 
 public class PalisadeBlock extends CrossCollisionBlock implements IWoodenBlock {
-    private IWoodType woodType;
+    private WoodType woodType;
 
-    public PalisadeBlock(Properties properties, IWoodType woodType) {
+    public PalisadeBlock( WoodType woodType, Properties properties) {
         super(3.0F, 3.0F, 16.0F, 16.0F, 24.0F, properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(NORTH, Boolean.FALSE).setValue(EAST, Boolean.FALSE).setValue(SOUTH, Boolean.FALSE).setValue(WEST, Boolean.FALSE).setValue(WATERLOGGED, Boolean.FALSE));
         this.woodType = woodType;
     }
 
     @Override
-    public IWoodType getWoodType() {
+    public WoodType getWoodType() {
         return woodType;
     }
 

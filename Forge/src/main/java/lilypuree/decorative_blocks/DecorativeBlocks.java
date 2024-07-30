@@ -1,14 +1,10 @@
 package lilypuree.decorative_blocks;
 
-import lilypuree.decorative_blocks.core.*;
-import lilypuree.decorative_blocks.events.ClientEventHandler;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import lilypuree.decorative_blocks.platform.ForgePlatformHelper;
+import lilypuree.decorative_blocks.registration.*;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -19,12 +15,12 @@ import net.minecraftforge.registries.RegisterEvent;
 public class DecorativeBlocks {
 
     public DecorativeBlocks() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         DBTags.init();
         Registration.init();
         DBBlocks.init();
         DBItems.init();
-        
-        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ForgePlatformHelper.registries.values().forEach(reg->reg.register(modBus));
         modBus.addListener((FMLCommonSetupEvent e) -> {
             DecorativeBlocksCommon.init();
         });

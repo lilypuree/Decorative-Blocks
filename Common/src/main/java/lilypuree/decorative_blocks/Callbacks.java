@@ -1,4 +1,4 @@
-package lilypuree.decorative_blocks.core;
+package lilypuree.decorative_blocks;
 
 import lilypuree.decorative_blocks.CommonAPI;
 import lilypuree.decorative_blocks.blocks.BonfireBlock;

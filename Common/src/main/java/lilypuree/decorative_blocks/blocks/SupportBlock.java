@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -57,11 +58,11 @@ public class SupportBlock extends HorizontalDirectionalBlock implements SimpleWa
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final EnumProperty<SupportFaceShape> HORIZONTAL_SHAPE = ModBlockProperties.HORIZONTAL_SHAPE;
     public static final EnumProperty<SupportFaceShape> VERTICAL_SHAPE = ModBlockProperties.VERTICAL_SHAPE;
-    private IWoodType woodType;
+    private WoodType woodType;
 
     private final ImmutableMap<BlockState, VoxelShape> stateToShapeMap;
 
-    public SupportBlock(Properties properties, IWoodType woodType) {
+    public SupportBlock(WoodType woodType, Properties properties ) {
         super(properties);
         this.stateToShapeMap = getStateToShapeMap(this.getStateDefinition());
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, Boolean.FALSE).setValue(UP, Boolean.TRUE).setValue(HORIZONTAL_SHAPE, SupportFaceShape.BIG).setValue(VERTICAL_SHAPE, SupportFaceShape.SMALL));
@@ -69,7 +70,7 @@ public class SupportBlock extends HorizontalDirectionalBlock implements SimpleWa
     }
 
     @Override
-    public IWoodType getWoodType() {
+    public WoodType getWoodType() {
         return woodType;
     }
 

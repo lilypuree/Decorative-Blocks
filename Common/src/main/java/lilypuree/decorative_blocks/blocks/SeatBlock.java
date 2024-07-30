@@ -2,7 +2,7 @@ package lilypuree.decorative_blocks.blocks;
 
 import lilypuree.decorative_blocks.blocks.state.ModBlockProperties;
 import lilypuree.decorative_blocks.blocks.types.IWoodType;
-import lilypuree.decorative_blocks.core.Registration;
+import lilypuree.decorative_blocks.registration.Registration;
 import lilypuree.decorative_blocks.entity.DummyEntityForSitting;
 import lilypuree.decorative_blocks.items.SwitchableBlockItem;
 import net.minecraft.core.BlockPos;
@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -54,16 +55,16 @@ public class SeatBlock extends HorizontalDirectionalBlock implements SimpleWater
     public static final BooleanProperty ATTACHED = BlockStateProperties.ATTACHED;
     public static final BooleanProperty POST = ModBlockProperties.POST;
 
-    private IWoodType woodType;
+    private WoodType woodType;
 
-    public SeatBlock(Properties properties, IWoodType woodType) {
+    public SeatBlock(WoodType woodType, Properties properties) {
         super(properties);
         this.woodType = woodType;
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false).setValue(OCCUPIED, false).setValue(ATTACHED, false).setValue(POST, false));
     }
 
     @Override
-    public IWoodType getWoodType() {
+    public WoodType getWoodType() {
         return woodType;
     }
 
@@ -171,7 +172,7 @@ public class SeatBlock extends HorizontalDirectionalBlock implements SimpleWater
     private static boolean isPlayerInRange(Player player, BlockPos pos) {
         Vec3 position = pos.getCenter();
         int blockReachDistance = 2;
-        
+
         AABB range = AABB.ofSize(position, blockReachDistance, blockReachDistance, blockReachDistance);
         return range.contains(player.position());
     }
