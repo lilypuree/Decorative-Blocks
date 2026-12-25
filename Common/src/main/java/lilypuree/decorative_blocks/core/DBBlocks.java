@@ -36,7 +36,7 @@ public class DBBlocks {
     public static final BlockRegistryObject<Block> CHAIN;
     public static final BlockRegistryObject<Block> STONE_PILLAR;
     public static final BlockRegistryObject<Block> ROCKY_DIRT;
-    public static final BlockRegistryObject<LiquidBlock> THATCH;
+    public static final BlockRegistryObject<LiquidBlock>  THATCH;
 
     public static final ImmutableMap<IWoodType, BlockRegistryObject<BeamBlock>> BEAMS;
     public static final ImmutableMap<IWoodType, BlockRegistryObject<PalisadeBlock>> PALISADES;

@@ -9,7 +9,8 @@
     "ItemEntityMixin",
     "WalkNodeEvaluatorMixin",
     "AxeItemMixin",
-    "HoeItemMixin"
+    "HoeItemMixin",
+    "ItemAccessor"
   ],
   "client": [
   ],
