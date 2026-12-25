@@ -7,6 +7,8 @@ import lilypuree.decorative_blocks.blocks.types.WoodDecorativeBlockTypes;
 import lilypuree.decorative_blocks.platform.Services;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -28,8 +30,18 @@ public class DBBlocks {
     public static final BlockWrapper<BarPanelBlock> BAR_PANEL;
     public static final BlockWrapper<LatticeBlock> LATTICE;
     public static final BlockWrapper<ChainBlock> CHAIN;
+    public static final BlockWrapper<RotatedPillarBlock> ROPE_COIL;
     public static final BlockWrapper<PillarBlock> STONE_PILLAR;
+    public static final BlockWrapper<PillarBlock> SMOOTH_STONE_PILLAR;
+    public static final BlockWrapper<PillarBlock> SANDSTONE_PILLAR;
+    public static final BlockWrapper<PillarBlock> RED_SANDSTONE_PILLAR;
+    public static final BlockWrapper<PillarBlock> BLACKSTONE_PILLAR;
+    public static final BlockWrapper<PillarBlock> BASALT_PILLAR;
+    public static final BlockWrapper<PillarBlock> TUFF_PILLAR;
+    public static final BlockWrapper<PillarBlock> MUD_PILLAR;
     public static final BlockWrapper<RockyDirtBlock> ROCKY_DIRT;
+    public static final BlockWrapper<TablePotBlock> TABLE_POT;
+    public static final BlockWrapper<StepLadderBlock> STEP_LADDER;
 
     public static final ImmutableMap<WoodType, BlockWrapper<BeamBlock>> BEAMS;
     public static final ImmutableMap<WoodType, BlockWrapper<PalisadeBlock>> PALISADES;
@@ -39,9 +51,6 @@ public class DBBlocks {
     static {
         BlockBehaviour.Properties chainProperties = Block.Properties.of().mapColor(MapColor.METAL).strength(4.3F).sound(SoundType.METAL).noOcclusion();
 
-        BlockBehaviour.Properties thatchProperties = Block.Properties.of().liquid().replaceable().noCollission().randomTicks().noLootTable()
-                .mapColor(MapColor.COLOR_YELLOW).pushReaction(PushReaction.DESTROY).strength(100.0F);
-
         BlockBehaviour.Properties bonfire = BlockBehaviour.Properties.of().sound(SoundType.WOOL).strength(0).mapColor(MapColor.FIRE).pushReaction(PushReaction.DESTROY).replaceable().noCollission().lightLevel(state -> 15).noLootTable();
         BlockBehaviour.Properties soul_bonfire = BlockBehaviour.Properties.of().sound(SoundType.WOOL).strength(0).mapColor(MapColor.COLOR_CYAN).pushReaction(PushReaction.DESTROY).replaceable().noCollission().lightLevel(state -> 14).noLootTable();
         BlockBehaviour.Properties chandelier = BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(0.3f).pushReaction(PushReaction.DESTROY).replaceable().noCollission().noOcclusion().lightLevel(state -> 15);
@@ -50,7 +59,7 @@ public class DBBlocks {
         BlockBehaviour.Properties soul_brazier = BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(3.0f).mapColor(MapColor.METAL).noOcclusion().lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0);
         BlockBehaviour.Properties bar_panel = BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0f).mapColor(MapColor.METAL).noOcclusion();
         BlockBehaviour.Properties lattice = BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.2f).mapColor(MapColor.WOOD).noOcclusion();
-        BlockBehaviour.Properties pillar = BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(1.5F, 6.5F).mapColor(MapColor.STONE);
+        BlockBehaviour.Properties table_pot = BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(1.5F).mapColor(MapColor.WOOD).noOcclusion();
 
         BONFIRE = registerBlock("bonfire", () -> new BonfireBlock(bonfire));
         CHANDELIER = registerBlock("chandelier", () -> new ChandelierBlock(chandelier, false));
@@ -61,8 +70,19 @@ public class DBBlocks {
         BAR_PANEL = registerBlock("bar_panel", () -> new BarPanelBlock(bar_panel));
         LATTICE = registerBlock("lattice", () -> new LatticeBlock(lattice));
         CHAIN = registerBlock("chain", () -> new ChainBlock(chainProperties));
-        STONE_PILLAR = registerBlock("stone_pillar", () -> new PillarBlock(pillar));
+        ROPE_COIL = registerBlock("rope_coil", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_WOOL)));
+        STEP_LADDER = registerBlock("step_ladder", () -> new StepLadderBlock(lattice));
+        TABLE_POT = registerBlock("table_pot", () -> new TablePotBlock(table_pot));
         ROCKY_DIRT = registerBlock("rocky_dirt", RockyDirtBlock::new);
+
+        STONE_PILLAR = registerBlock("stone_pillar", () -> createPillarBlock(Blocks.STONE));
+        SMOOTH_STONE_PILLAR = registerBlock("smooth_stone_pillar", () -> createPillarBlock(Blocks.SMOOTH_STONE));
+        SANDSTONE_PILLAR = registerBlock("sandstone_pillar", () -> createPillarBlock(Blocks.SANDSTONE));
+        RED_SANDSTONE_PILLAR = registerBlock("red_sandstone_pillar", () -> createPillarBlock(Blocks.RED_SANDSTONE));
+        BLACKSTONE_PILLAR = registerBlock("blackstone_pillar", () -> createPillarBlock(Blocks.BLACKSTONE));
+        BASALT_PILLAR = registerBlock("basalt_pillar", () -> createPillarBlock(Blocks.BASALT));
+        TUFF_PILLAR = registerBlock("tuff_pillar", () -> createPillarBlock(Blocks.TUFF));
+        MUD_PILLAR = registerBlock("mud_pillar", () -> createPillarBlock(Blocks.PACKED_MUD));
 
 
         ImmutableMap.Builder<WoodType, BlockWrapper<BeamBlock>> beams = new ImmutableMap.Builder<>();
@@ -78,6 +98,7 @@ public class DBBlocks {
             supports.put(woodType, registerBlock(DBNames.name(woodType, SUPPORT), () -> (SupportBlock) createDecorativeBlock(woodType, mapColor, SUPPORT)));
             seats.put(woodType, registerBlock(DBNames.name(woodType, SEAT), () -> (SeatBlock) createDecorativeBlock(woodType, mapColor, SEAT)));
         }
+
         BEAMS = beams.build();
         PALISADES = palisades.build();
         SUPPORTS = supports.build();
@@ -100,6 +121,10 @@ public class DBBlocks {
             properties.strength(1.2F);
         }
         return woodDecorativeBlockType.create(wood, properties);
+    }
+
+    public static PillarBlock createPillarBlock(BlockBehaviour parent) {
+        return new PillarBlock(BlockBehaviour.Properties.copy(parent));
     }
 
     private static <T extends Block> BlockWrapper<T> registerBlock(String name, Supplier<T> blockSupplier) {

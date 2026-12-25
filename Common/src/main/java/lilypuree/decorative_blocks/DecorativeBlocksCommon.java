@@ -40,6 +40,7 @@ public class DecorativeBlocksCommon {
         });
 
         invoker.invokeSetFlammable(DBBlocks.LATTICE.get(), 5, 20);
+        invoker.invokeSetFlammable(DBBlocks.ROPE_COIL.get(), 5, 20);
         invoker.invokeSetFlammable(Registration.THATCH_BLOCK.get(), 60, 80);
     }
 }
