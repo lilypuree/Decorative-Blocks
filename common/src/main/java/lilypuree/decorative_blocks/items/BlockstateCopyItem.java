@@ -1,5 +1,7 @@
 package lilypuree.decorative_blocks.items;
 
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -60,8 +62,13 @@ public class BlockstateCopyItem extends Item {
         }
     }
 
+    private static CompoundTag getBlockStateTag(ItemStack stack) {
+        CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        return data.contains("blockstate") ? data.copyTag().getCompound("blockstate") : null;
+    }
+
     private BlockState pasteTo(HolderLookup<Block> holderLookup, BlockState state, ItemStack tool) {
-        CompoundTag tag = tool.getTagElement("blockstate");
+        CompoundTag tag = getBlockStateTag(tool);
         if (tag != null) {
             BlockState clipboard = NbtUtils.readBlockState(holderLookup, tag);
             if (state.getBlock() == clipboard.getBlock()) {
@@ -76,9 +83,7 @@ public class BlockstateCopyItem extends Item {
 
     private boolean copyBlockState(ItemStack tool, BlockState state) {
         if (allowedProperties.containsKey(state.getBlock())) {
-            CompoundTag nbt = tool.getOrCreateTag();
-            nbt.put("blockstate", NbtUtils.writeBlockState(state));
-            tool.setTag(nbt);
+            CustomData.update(DataComponents.CUSTOM_DATA, tool, nbt -> nbt.put("blockstate", NbtUtils.writeBlockState(state)));
             return true;
         } else {
             return false;
@@ -86,18 +91,18 @@ public class BlockstateCopyItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
         if (Screen.hasShiftDown()) {
-            CompoundTag tag = stack.getTagElement("blockstate");
+            CompoundTag tag = getBlockStateTag(stack);
             String blockstatename = "none";
             if (tag != null) {
-                blockstatename = NbtUtils.readBlockState(worldIn.holderLookup(Registries.BLOCK), tag).getBlock().getDescriptionId();
+                blockstatename = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag).getBlock().getDescriptionId();
             }
             tooltip.add(Component.translatable("wiki.decorative_blocks.copy1"));
             tooltip.add(Component.translatable("wiki.decorative_blocks.copy2", blockstatename));
         }
 
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     static {

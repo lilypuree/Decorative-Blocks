@@ -1,5 +1,6 @@
 package lilypuree.decorative_blocks.platform;
 
+import net.minecraft.server.level.ServerEntity;
 import lilypuree.decorative_blocks.Constants;
 import lilypuree.decorative_blocks.entity.DummyEntityForSitting;
 import lilypuree.decorative_blocks.fluid.ForgeThatchFluid;
@@ -59,15 +60,15 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
         return new DummyEntityForSitting(type, level) {
 
             @Override
-            public Packet<ClientGamePacketListener> getAddEntityPacket() {
-                return new ClientboundAddEntityPacket(this);
+            public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity serverEntity) {
+                return new ClientboundAddEntityPacket(this, serverEntity);
             }
         };
     }
 
     @Override
     public LiquidBlock createThatchFluidBlock(Supplier<ThatchFluid.Source> fluid, BlockBehaviour.Properties properties) {
-        return new ForgeThatchFluidBlock(fluid::get, properties);
+        return new ForgeThatchFluidBlock(fluid.get(), properties);
     }
 
     @Override
@@ -97,7 +98,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public TagKey<Item> getShearTag() {
-        return Tags.Items.SHEARS;
+        return Tags.Items.TOOLS_SHEAR;
     }
 
 

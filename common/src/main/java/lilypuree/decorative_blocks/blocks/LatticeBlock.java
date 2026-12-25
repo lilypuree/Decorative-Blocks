@@ -1,7 +1,6 @@
 package lilypuree.decorative_blocks.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -51,7 +50,7 @@ public class LatticeBlock extends TrapDoorBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
+    public InteractionResult useWithoutItem(BlockState state, Level worldIn, BlockPos pos, Player player, BlockHitResult hit) {
         state = state.cycle(OPEN);
         worldIn.setBlock(pos, state, 2);
         if (state.getValue(WATERLOGGED)) {

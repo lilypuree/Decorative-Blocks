@@ -1,7 +1,7 @@
 package lilypuree.decorative_blocks.blocks;
 
-import lilypuree.decorative_blocks.registration.DBBlocks;
-import lilypuree.decorative_blocks.platform.Services;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -52,12 +52,13 @@ public class BonfireBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn) {
-        if (!entityIn.fireImmune() && entityIn instanceof LivingEntity && !EnchantmentHelper.hasFrostWalker((LivingEntity) entityIn)) {
-            entityIn.hurt(entityIn.damageSources().inFire(), 1.0F);
-            if (Services.PLATFORM.isModLoaded("soulfired")) {
-                Services.SOULFIRED.setSecondsOnFire(entityIn, 3, state.is(DBBlocks.SOUL_BONFIRE.get()));
-            } else
-                entityIn.setSecondsOnFire(3);
+        if (worldIn instanceof ServerLevel serverLevel && !entityIn.fireImmune() && entityIn instanceof LivingEntity livingEntity) {
+            DamageSource source = entityIn.damageSources().campfire();
+            //frost walker is a damage immunity since 1.21
+            if (!EnchantmentHelper.isImmuneToDamage(serverLevel, livingEntity, source)) {
+                entityIn.hurt(source, 1.0F);
+                entityIn.igniteForSeconds(3);
+            }
         }
         super.entityInside(state, worldIn, pos, entityIn);
     }

@@ -3,14 +3,14 @@
   "id": "${mod_id}",
   "version": "${version}",
   "name": "${mod_name}",
-  "description": "${mod_description}",
+  "description": "${description}",
   "authors": [
     "${mod_author}"
   ],
   "contact": {
     "sources": "https://github.com/lilypuree/Decorative-Blocks"
   },
-  "license": "${mod_license}",
+  "license": "${license}",
   "icon" : "logo.png",
   "environment": "*",
   "entrypoints": {
@@ -29,17 +29,11 @@
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
-    "java": ">=17"
-  },
-  "suggests": {
-    "soulfired": "^3.2.1.0"
+    "java": ">=${java_version}"
   },
   "custom": {
     "mc-publish": {
-      "loaders": ["fabric"],
-      "dependencies": [
-        "soulfired@3.2.1.0(optional){modrinth:d6MhxwRo}{curseforge:662413}"
-      ]
+      "loaders": ["fabric"]
     }
   }
 }

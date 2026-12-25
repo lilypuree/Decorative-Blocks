@@ -99,7 +99,7 @@ public class DBItemModels extends ItemModelProvider {
         }
 
         public ResourceLocation modBlockLoc(String name) {
-            return new ResourceLocation(modid, "block/" + name);
+            return ResourceLocation.fromNamespaceAndPath(modid, "block/" + name);
         }
     }
 }

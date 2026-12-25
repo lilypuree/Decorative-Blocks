@@ -1,3 +1,9 @@
+## Minecraft 1.21.1 Changelog
+
+### 6.0.0
+- Update to 1.21.1 fabric & neoforge
+- Soul Fire'd integration removed for now
+
 ## Minecraft 1.20.4 Changelog
 
 ### 5.0.2

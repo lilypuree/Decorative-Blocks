@@ -65,7 +65,7 @@ public class PillarBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    public boolean isPathfindable(BlockState p_196266_1_, BlockGetter p_196266_2_, BlockPos p_196266_3_, PathComputationType p_196266_4_) {
+    public boolean isPathfindable(BlockState p_196266_1_, PathComputationType p_196266_4_) {
         return false;
     }
 }

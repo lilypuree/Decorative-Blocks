@@ -1,6 +1,7 @@
 package lilypuree.decorative_blocks.items;
 
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -47,26 +48,23 @@ public class SwitchableBlockItem<T extends Property<U>, U extends Comparable<U>>
     }
 
     private int getValueTag(ItemStack stack) {
-        if (stack.hasTag()) {
-            return stack.getTag().getInt(tagName);
-        }
-        return 0;
+        return getValueTag(stack, tagName);
+    }
+
+    public static int getValueTag(ItemStack stack, String tagName) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data != null && data.contains(tagName) ? data.copyTag().getInt(tagName) : 0;
     }
 
     public ItemStack cycleValueTag(ItemStack stack) {
-        CompoundTag tag = stack.getOrCreateTag();
-        int currentValue = tag.contains(tagName, 3) ? tag.getInt(tagName) : 0;
-        if (currentValue == max) {
-            tag.remove(tagName);
-            if (tag.isEmpty()) {
-                stack.setTag(null);
+        int currentValue = getValueTag(stack);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+            if (currentValue == max) {
+                tag.remove(tagName);
             } else {
-                stack.setTag(tag);
+                tag.putInt(tagName, currentValue + 1);
             }
-            return stack;
-        }
-        tag.putInt(tagName, currentValue + 1);
-        stack.setTag(tag);
+        });
         return stack;
     }
 

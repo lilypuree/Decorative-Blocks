@@ -1,5 +1,6 @@
 package lilypuree.decorative_blocks.platform;
 
+import net.minecraft.server.level.ServerEntity;
 import lilypuree.decorative_blocks.Constants;
 import lilypuree.decorative_blocks.FabricThatchFluidBlock;
 import lilypuree.decorative_blocks.entity.DummyEntityForSitting;
@@ -9,7 +10,7 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -40,7 +41,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
 
     @Override
     public <I, T extends I> Supplier<T> register(Registry<I> registry, String name, Supplier<T> sup) {
-        T object = Registry.register(registry, new ResourceLocation(Constants.MOD_ID, name), sup.get());
+        T object = Registry.register(registry, ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, name), sup.get());
         return () -> object;
     }
 
@@ -53,8 +54,8 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public DummyEntityForSitting createDummyEntity(EntityType<DummyEntityForSitting> type, Level level) {
         return new DummyEntityForSitting(type, level) {
             @Override
-            public Packet<ClientGamePacketListener> getAddEntityPacket() {
-                return new ClientboundAddEntityPacket(this);
+            public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity serverEntity) {
+                return new ClientboundAddEntityPacket(this, serverEntity);
             }
         };
     }
@@ -91,6 +92,6 @@ public class FabricPlatformHelper implements IPlatformHelper {
 
     @Override
     public TagKey<Item> getShearTag() {
-        return ConventionalItemTags.SHEARS;
+        return ConventionalItemTags.SHEAR_TOOLS;
     }
 }

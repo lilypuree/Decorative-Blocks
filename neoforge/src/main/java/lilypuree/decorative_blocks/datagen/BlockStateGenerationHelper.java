@@ -168,12 +168,12 @@ public class BlockStateGenerationHelper {
     private ModelBuilder<?> createModel(WoodType wood, WoodDecorativeBlockTypes type, String prefix, String suffix) {
         String name = prefix + type + suffix;
         return models().getBuilder(wood.name() + "_" + name)
-                .parent(modelFile(new ResourceLocation(Constants.MOD_ID, "custom/" + name)));
+                .parent(modelFile(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "custom/" + name)));
     }
 
     public ModelBuilder<?> createChildModel(String path, String parent) {
         return models().getBuilder(path)
-                .parent(modelFile(new ResourceLocation(Constants.MOD_ID, "custom/" + parent)));
+                .parent(modelFile(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "custom/" + parent)));
     }
 
     public ModelBuilder<?> withParticleTexture(ModelBuilder<?> model, String name) {
@@ -208,6 +208,6 @@ public class BlockStateGenerationHelper {
     }
 
     public ResourceLocation modLoc(String name) {
-        return new ResourceLocation(modid, name);
+        return ResourceLocation.fromNamespaceAndPath(modid, name);
     }
 }

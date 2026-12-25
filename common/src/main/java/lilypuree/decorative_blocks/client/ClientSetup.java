@@ -1,5 +1,6 @@
 package lilypuree.decorative_blocks.client;
 
+import lilypuree.decorative_blocks.items.SwitchableBlockItem;
 import com.mojang.blaze3d.platform.InputConstants;
 import lilypuree.decorative_blocks.blocks.SeatBlock;
 import lilypuree.decorative_blocks.blocks.SupportBlock;
@@ -34,11 +35,11 @@ public class ClientSetup {
         BuiltInRegistries.BLOCK.forEach(block -> {
             if (block instanceof SupportBlock) {
                 Services.PLATFORM.registerItemFunc(block.asItem(), SupportItem.OVERRIDE_TAG, (stack, level, entity, i) -> {
-                    return stack.hasTag() ? stack.getTag().getInt(SupportItem.OVERRIDE_TAG.getPath()) : 0.0f;
+                    return SwitchableBlockItem.getValueTag(stack, SupportItem.OVERRIDE_TAG.getPath());
                 });
             } else if (block instanceof SeatBlock) {
                 Services.PLATFORM.registerItemFunc(block.asItem(), SeatItem.OVERRIDE_TAG, (stack, level, entity, i) -> {
-                    return stack.hasTag() ? stack.getTag().getInt(SeatItem.OVERRIDE_TAG.getPath()) : 0.0f;
+                    return SwitchableBlockItem.getValueTag(stack, SeatItem.OVERRIDE_TAG.getPath());
                 });
             }
         });

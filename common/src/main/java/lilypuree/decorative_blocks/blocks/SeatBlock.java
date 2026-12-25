@@ -1,5 +1,6 @@
 package lilypuree.decorative_blocks.blocks;
 
+import net.minecraft.world.ItemInteractionResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lilypuree.decorative_blocks.blocks.state.ModBlockProperties;
@@ -10,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -145,8 +145,7 @@ public class SeatBlock extends HorizontalDirectionalBlock implements SimpleWater
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
-        ItemStack heldItem = player.getItemInHand(handIn);
+    public ItemInteractionResult useItemOn(ItemStack heldItem, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
         BlockState upperBlock = worldIn.getBlockState(pos.above());
         boolean canSit = hit.getDirection() == Direction.UP && !state.getValue(OCCUPIED) && !state.getValue(POST) && heldItem.isEmpty() && upperBlock.isAir() && isPlayerInRange(player, pos);
         Item item = heldItem.getItem();
@@ -158,7 +157,7 @@ public class SeatBlock extends HorizontalDirectionalBlock implements SimpleWater
                 seat.setSeatPos(pos);
                 worldIn.addFreshEntity(seat);
                 player.startRiding(seat);
-                return InteractionResult.SUCCESS;
+                return ItemInteractionResult.SUCCESS;
             } else if (canAttachLantern) {
                 BlockState newState = state.setValue(ATTACHED, Boolean.TRUE);
                 worldIn.setBlockAndUpdate(pos, newState);
@@ -167,11 +166,11 @@ public class SeatBlock extends HorizontalDirectionalBlock implements SimpleWater
                 if (!player.isCreative()) {
                     heldItem.shrink(1);
                 }
-                return InteractionResult.SUCCESS;
+                return ItemInteractionResult.SUCCESS;
             }
         }
 
-        return super.use(state, worldIn, pos, player, handIn, hit);
+        return super.useItemOn(heldItem, state, worldIn, pos, player, handIn, hit);
     }
 
 
@@ -196,7 +195,7 @@ public class SeatBlock extends HorizontalDirectionalBlock implements SimpleWater
     }
 
     @Override
-    public boolean isPathfindable(BlockState p_196266_1_, BlockGetter p_196266_2_, BlockPos p_196266_3_, PathComputationType p_196266_4_) {
+    public boolean isPathfindable(BlockState p_196266_1_, PathComputationType p_196266_4_) {
         return false;
     }
 
